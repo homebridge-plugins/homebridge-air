@@ -37,8 +37,9 @@ Homebridge plugin to integrate air quality data into HomeKit
 
 ### Features
 
-- Measurements retrieved are PM2.5, PM10 and O3 for AirNow. AQICN adds NO2, SO2 and CO.
+- Measurements shown are PM2.5, PM10 and O3 for AirNow. AQICN adds NO2 and SO2.
   - The Home app shows the overall air quality; the Eve app shows more of the individual measurements.
+  - Under Matter, only the overall air quality is shown.
 - **Device Name** names an accessory whatever you like, per location, on the settings form or when adding a location from the Location tab:
   - Left empty, a new accessory is named after the city you entered, then after the station the provider reports on once data arrives - so a station id becomes a place name rather than `Station 92323`.
   - Filling it in wins over both, and applies to accessories that have already been named. Clearing it again hands naming back to the provider, which picks the station name up again on the next refresh.
@@ -58,7 +59,7 @@ Homebridge plugin to integrate air quality data into HomeKit
 ### Credits
 
 - To [@donavanbecker](https://github.com/donavanbecker): the original creator and maintainer of this plugin.
-- To [@ToddGreenfield](https://github.com/ToddGreenfield): the author of the original accessory-based plugin [homebridge-airnow](https://github.com/ToddGreenfield/homebridge-airnow).
+- To ToddGreenfield: the author of the original accessory-based plugin homebridge-airnow.
 - To the creators/contributors of [Homebridge](https://homebridge.io) who make this plugin possible.
 
 ### Disclaimer

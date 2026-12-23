@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file. This projec
 ### Changed
 
 - chore(deps): dependency updates
+- docs: say carbon monoxide is not shown, and what matter shows
 
 ## v2.3.3 (2026-11-14)
 
