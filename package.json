@@ -18,6 +18,7 @@
     "donavanbecker"
   ],
   "license": "ISC",
+  "homepage": "https://github.com/homebridge-plugins/homebridge-air",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/homebridge-plugins/homebridge-air.git"
