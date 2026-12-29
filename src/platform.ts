@@ -466,9 +466,7 @@ export class AirPlatform implements DynamicPlatformPlugin {
       const parts = city.replace('/station/', '').split('/')
       return parts.map(part =>
         part.split('-').map(word =>
-          word.charAt(0).toUpperCase() + word.slice(1),
-        ).join(' '),
-      ).join(' ')
+          word.charAt(0).toUpperCase() + word.slice(1)).join(' ')).join(' ')
     }
 
     // Handle AQICN city path format: /city/country/cityname -> Country Cityname
@@ -476,9 +474,7 @@ export class AirPlatform implements DynamicPlatformPlugin {
       const parts = city.replace('/city/', '').split('/')
       return parts.map(part =>
         part.split('-').map(word =>
-          word.charAt(0).toUpperCase() + word.slice(1),
-        ).join(' '),
-      ).join(' ')
+          word.charAt(0).toUpperCase() + word.slice(1)).join(' ')).join(' ')
     }
 
     // For regular city names, return as-is
