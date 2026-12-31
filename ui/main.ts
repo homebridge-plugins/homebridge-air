@@ -9,15 +9,16 @@ export default definePluginUi({
   logo: { src: logo, width: '60%' },
   firstConfig: { name: 'Air', devices: [] },
   intro: Intro,
+  introOpens: 'location',
   opens: config => config.devices?.length ? 'settings' : 'location',
   tabs: [
+    settingsTab(),
     {
       id: 'location',
       component: Location,
       keep: true,
       label: 'Location',
     },
-    settingsTab(),
     devicesTab({ fields: basicFields }),
     supportTab(),
   ],

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** Adds a place to the settings, by its coordinates. */
-import { changeConfig, copyText, getHost, NO_CHANGE, saveConfig, SelectBox, showError, withSpinner } from '@bwp91/plugin-ui-kit'
+import { ButtonRow, changeConfig, copyText, FormField, getHost, NO_CHANGE, saveConfig, SelectBox, showError, UiCard, withSpinner } from '@bwp91/plugin-ui-kit'
 import { reactive, ref } from 'vue'
 
 const providers = [
@@ -97,32 +97,28 @@ async function save(): Promise<void> {
 </script>
 
 <template>
-  <div>
-    <div class="mb-3">
-      <label>Provider:</label>
-      <SelectBox v-model="provider" label="Provider" :options="providers" />
-    </div>
-    <div class="mb-3">
-      <label for="location-name">Device Name:</label>
-      <input id="location-name" v-model="name" type="text" class="form-control">
-      <small class="form-text text-muted">Optional. Leave empty to be named after the station the provider reports on.</small>
-    </div>
-    <button type="button" class="btn btn-primary mb-3" @click="useCurrentLocation">
-      Use Current Location
-    </button>
-    <div v-for="(label, key) in { latitude: 'Latitude', longitude: 'Longitude' }" :key="key" class="mb-3">
-      <label :for="`location-${key}`">{{ label }}:</label>
+  <UiCard title="Add a Location" text="The plugin shows the air quality of each location that you add here.">
+    <FormField v-slot="{ id }" label="Provider">
+      <SelectBox :id="id" v-model="provider" label="Provider" :options="providers" />
+    </FormField>
+    <FormField v-slot="{ id }" label="Device Name" hint="Optional. Leave empty to be named after the station the provider reports on.">
+      <input :id="id" v-model="name" type="text" class="form-control">
+    </FormField>
+    <FormField v-for="(label, key) in { latitude: 'Latitude', longitude: 'Longitude' }" :key="key" v-slot="{ id }" :label="label" required>
       <div class="input-group">
-        <input :id="`location-${key}`" v-model="place[key]" type="text" class="form-control">
-        <button type="button" class="btn btn-outline-secondary m-0" :aria-label="`Copy ${label}`" @click="copy(label, place[key])">
+        <input :id="id" v-model="place[key]" type="text" class="form-control">
+        <button type="button" class="btn btn-elegant" :aria-label="`Copy ${label}`" @click="copy(label, place[key])">
           Copy
         </button>
       </div>
-    </div>
-    <div class="text-center">
-      <button type="button" class="btn btn-success" @click="save">
+    </FormField>
+    <ButtonRow>
+      <button type="button" class="btn btn-elegant" @click="useCurrentLocation">
+        Use Current Location
+      </button>
+      <button type="button" class="btn btn-primary" @click="save">
         Save to Config
       </button>
-    </div>
-  </div>
+    </ButtonRow>
+  </UiCard>
 </template>

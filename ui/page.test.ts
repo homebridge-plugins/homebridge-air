@@ -51,9 +51,9 @@ describe('the location tab', () => {
     const opened = await open(data)
     await opened.click('Location')
     const fill = async (latitude: string, longitude: string, name = '') => {
-      await opened.page.find('#location-latitude').setValue(latitude)
-      await opened.page.find('#location-longitude').setValue(longitude)
-      await opened.page.find('#location-name').setValue(name)
+      await opened.box('Latitude').setValue(latitude)
+      await opened.box('Longitude').setValue(longitude)
+      await opened.box('Device Name').setValue(name)
     }
     return { ...opened, fill }
   }
@@ -69,14 +69,14 @@ describe('the location tab', () => {
   })
 
   it('starts with an empty name, without an example', async () => {
-    const { page } = await openLocation()
+    const { box } = await openLocation()
     // A greyed out place name reads as a value the location already has
-    expect(page.find('#location-name').attributes('placeholder')).toBeUndefined()
-    expect(page.find<HTMLInputElement>('#location-name').element.value).toBe('')
+    expect(box('Device Name').attributes('placeholder')).toBeUndefined()
+    expect(box('Device Name').element.value).toBe('')
   })
 
   it('saves a location with its name, and then forgets the name', async () => {
-    const { choose, click, fill, host, page } = await openLocation()
+    const { box, choose, click, fill, host } = await openLocation()
     await choose('Provider', 'AQICN (international)')
     await fill('48.85661234', '2.3522', ' Paris ')
     await click('Save to Config')
@@ -91,7 +91,7 @@ describe('the location tab', () => {
       },
     ])
     // The next location must not get this name
-    expect(page.find<HTMLInputElement>('#location-name').element.value).toBe('')
+    expect(box('Device Name').element.value).toBe('')
   })
 
   it('leaves the name out when it was not filled in', async () => {
@@ -131,9 +131,9 @@ describe('the location tab', () => {
     getCurrentPosition.mockImplementationOnce(found => found({
       coords: { latitude: 10.5, longitude: 20.5 },
     }))
-    const { click, host, page } = await openLocation()
+    const { box, click, host } = await openLocation()
     await click('Use Current Location')
-    expect(page.find<HTMLInputElement>('#location-latitude').element.value).toBe('10.5')
+    expect(box('Latitude').element.value).toBe('10.5')
     getCurrentPosition.mockImplementationOnce((_, failed) => failed({ code: 1 }))
     await click('Use Current Location')
     expect(host.toasts.at(-1)!.message).toContain('User denied the request')
