@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file. This projec
 - chore(github): let Dependabot check for updates once a month, with small updates together
 - feat(ui): use the shared settings page of the homebridge plugins
 - chore: remove ts-node, nodemon and typedoc, which nothing uses
+- chore: use the same typescript settings as the other plugins
 
 ## v2.3.5 (2026-12-28)
 
