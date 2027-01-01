@@ -15,6 +15,7 @@ All notable changes to this project will be documented in this file. This projec
 - chore: use the same typescript settings as the other plugins
 - ci: use the same release workflow as the other plugins
 - fix(ui): give the settings page the same look as in the other plugins
+- chore(github): use the default code scanning of github, without a workflow file
 
 ## v2.3.5 (2026-12-28)
 
